@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프링글스 | Pringles</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+    <script src="https://unpkg.com/phosphor-icons"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header id="header">
+        <div class="header-inner">
+            <h1 class="logo"><a href="#"><img src="./img/로고.png" alt="" width="200"></a></h1>
+            <nav id="gnb">
+                
+                <ul class="main-menu">
+                    <li>
+                        <a href="./subpage.html">제품</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">오리지널</a></li>
+                            <li><a href="#">스테디셀러</a></li>
+                            <li><a href="#">시즈널 한정판</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="./subpage.html">브랜드 스토리</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">역사</a></li>
+                            <li><a href="#">Mr. P 소개</a></li>
+                            <li><a href="#">광고 캠페인</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="./subpage.html">이벤트</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">진행 중인 이벤트</a></li>
+                            <li><a href="#">당첨자 발표</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="./subpage.html">고객센터</a>
+                        <ul class="sub-menu">
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">1:1 문의</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <div class="util-menu">
+                <a href="#" class="cart-icon"><i class="ph ph-shopping-cart-simple"></i></a>
+                <a href="#" class="search-icon"><i class="ph ph-magnifying-glass"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="main-visual" class="scroll-section">
+            <div class="main-bg"></div>
+            <div class="container visual-container">
+                <div class="text-area">
+                    <p class="slogan-top">New Flavour!</p>
+                    <h2>세상 모든 순간을<br><span>특별하게!</span></h2>
+                    <div class="buttons">
+                        <a href="#" class="btn-primary">구매하기</a>
+                        <a href="#" class="btn-video"><i class="ph ph-play-circle"></i> How we get under...</a>
+                    </div>
+                </div>
+                <div class="product-slider">
+                    <div class="swiper mainSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide slide1">
+                                <img src="./img/메인이미지.png" alt="프링글스 다양한 맛 제품 세트">
+                            </div>
+                            <div class="swiper-slide slide2">
+                                <img src="placeholder_pringles_red.png" alt="프링글스 오리지널">
+                            </div>
+                            <div class="swiper-slide slide3">
+                                <img src="placeholder_pringles_green.png" alt="프링글스 어니언">
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="best-flavor" class="scroll-section">
+            <div class="container">
+                <h2>오늘의 솔.직.히 베스트</h2>
+                <p class="subtitle">프링글스가 강력하게 추천하는 인기 맛</p>
+                <div class="flavor-list-wrap">
+                    <div class="swiper flavorSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide flavor-item">
+                                <div class="item-inner">
+                                    <div class="product-img img1"></div>
+                                    <h3>오리지널</h3>
+                                    <p>짭짤하고 고소한 기본의 맛!</p>
+                                    <a href="#" class="view-more">View More <i class="ph ph-arrow-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="swiper-slide flavor-item">
+                                <div class="item-inner">
+                                    <div class="product-img img2"></div>
+                                    <h3>사워크림 & 어니언</h3>
+                                    <p>새콤달콤, 질릴 틈이 없는 중독성!</p>
+                                    <a href="#" class="view-more">View More <i class="ph ph-arrow-right"></i></a>
+                                </div>
+                            </div>
+                            <div class="swiper-slide flavor-item">
+                                <div class="item-inner">
+                                    <div class="product-img img3"></div>
+                                    <h3>나초 치즈</h3>
+                                    <p>진한 치즈의 풍미가 가득!</p>
+                                    <a href="#" class="view-more">View More <i class="ph ph-arrow-right"></i></a>
+                                </div>
+                            </div>
+                             <div class="swiper-slide flavor-item">
+                                <div class="item-inner">
+                                    <div class="product-img img4"></div>
+                                    <h3>핫 & 스파이시</h3>
+                                    <p>매콤한 맛으로 스트레스 해소!</p>
+                                    <a href="#" class="view-more">View More <i class="ph ph-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="promotion" class="scroll-section">
+            <div class="container promotion-inner">
+                <div class="text-area">
+                    <h2>BIG EVENT</h2>
+                    <p class="discount">UP TO <span class="percent">50%</span> OFF</p>
+                    <p class="desc">대용량 패키지를 놓치지 마세요!</p>
+                    <a href="#" class="btn-secondary">이벤트 상품 보러가기</a>
+                </div>
+                <div class="image-area">
+                    <img src="./img/박스 프링글스.png" alt="프링글스 박스 세트와 단품">
+                </div>
+            </div>
+        </section>
+
+        <section id="story" class="scroll-section">
+            <div class="container">
+                <h2>프링글스 스토리</h2>
+                <div class="story-content">
+                    <div class="text-box">
+                        <p>
+                            1967년 처음 출시된 프링글스는 독특한 포장과 일정한 모양으로 혁신적인 감자칩의 대명사가 되었습니다. 통 속에서 깨지지 않고, 기름기가 손에 덜 묻는 프링글스만의 특별한 기술은 수십 년간 전 세계 소비자들을 사로잡았습니다.
+                        </p>
+                        <p>
+                            프링글스는 끊임없이 새로운 맛을 연구하며 전 세계 140여 개국에서 판매되고 있습니다. 시대를 초월하는 오리지널 맛부터, 지역 특화된 특별한 맛까지, 프링글스는 언제 어디서나 즐거운 순간을 약속합니다.
+                        </p>
+                        <a href="#" class="story-link">브랜드 히스토리 보기 <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                    <div class="image-box">
+                        <img src="placeholder_pringles_detail.png" alt="열려있는 프링글스 통과 감자칩">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-to-enjoy" class="scroll-section">
+            <div class="container">
+                <h2>프링글스를 즐기는 특별한 방법</h2>
+                <div class="enjoy-list">
+                    <article class="enjoy-item">
+                        <i class="ph ph-crown"></i>
+                        <h3>나만의 레시피</h3>
+                        <p>프링글스를 활용한 이색 요리 레시피를 만나보세요.</p>
+                        <a href="#"><i class="ph ph-arrow-right"></i></a>
+                    </article>
+                    <article class="enjoy-item">
+                        <i class="ph ph-users-three"></i>
+                        <h3>친구와 함께</h3>
+                        <p>파티나 모임에 프링글스를 더해 재미를 극대화하세요.</p>
+                        <a href="#"><i class="ph ph-arrow-right"></i></a>
+                    </article>
+                    <article class="enjoy-item">
+                        <i class="ph ph-couch"></i>
+                        <h3>혼자서 만끽</h3>
+                        <p>나만의 시간을 가질 때, 프링글스로 완벽한 힐링을.</p>
+                        <a href="#"><i class="ph ph-arrow-right"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="review" class="scroll-section">
+            <div class="container">
+                <h2>프링글스 고객 후기 둘러보기</h2>
+                <div class="review-list-wrap">
+                    <div class="swiper reviewSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide review-item">
+                                <i class="ph ph-chat-circle-dots"></i>
+                                <h3 class="review-text">"오리지널은 역시 진리! 바삭함과 짭짤함의 조화가 최고예요. 영화 볼 때 필수템!"</h3>
+                                <div class="rating">
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                </div>
+                                <p class="user-info">@PringlesLover_77</p>
+                            </div>
+                            <div class="swiper-slide review-item">
+                                <i class="ph ph-chat-circle-dots"></i>
+                                <h3 class="review-text" >"나초 치즈 맛에 완전 빠졌어요. 치즈 향이 정말 진해서 맥주 안주로 딱이에요."</h3>
+                                <div class="rating">
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph ph-star"></i>
+                                </div>
+                                <p class="user-info">@CheeseMaster</p>
+                            </div>
+                            <div class="swiper-slide review-item">
+                                <i class="ph ph-chat-circle-dots"></i>
+                                <h3 class="review-text">"휴대하기 편해서 좋아요. 가방에 쏙 넣고 다니면서 입이 심심할 때마다 꺼내 먹어요."</h3>
+                                <div class="rating">
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                </div>
+                                <p class="user-info">@PocketSnack</p>
+                            </div>
+                        </div>
+                        <div class="swiper-pagination review-pagination"></div>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="ph-fill ph-instagram-logo"></i></a>
+                    <a href="#"><i class="ph-fill ph-youtube-logo"></i></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="footer">
+        <div class="container">
+            <div class="footer-top">
+                <h3 class="footer-logo">Pringles</h3>
+                <div class="footer-menus">
+                    <ul class="footer-links">
+                        <li><a href="#">제품</a></li>
+                        <li><a href="#">브랜드 스토리</a></li>
+                        <li><a href="#">이벤트</a></li>
+                        <li><a href="#">고객센터</a></li>
+                    </ul>
+                    <ul class="footer-links">
+                        <li><a href="#">개인정보 처리방침</a></li>
+                        <li><a href="#">이용약관</a></li>
+                        <li><a href="#">법적 고지</a></li>
+                        <li><a href="#">사이트맵</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copy">
+                    &copy; 2025 Pringles. All rights reserved. <br>
+                    Kellogg's Korea (유)케로그
+                </p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="이메일 주소를 입력해주세요">
+                    <button type="submit">뉴스레터 구독</button>
+                </form>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <script src="./js/script.js"></script>
+
+</body>
+</html>

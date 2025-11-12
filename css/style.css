@@ -1,0 +1,960 @@
+/* ------------------------------------- */
+/* 1. Global Reset & Basic Styles */
+/* ------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* 프링글스 메인 컬러 */
+    --pringles-red: #E84D3E; 
+    --pringles-yellow: #FFC900;
+    --text-color: #333;
+    --sub-text-color: #666;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: #fff;
+    scroll-behavior: smooth;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: top;
+}
+
+.container {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 80px 0;
+}
+
+h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: var(--pringles-red);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--sub-text-color);
+    margin-bottom: 50px;
+}
+
+/* Primary Button Style */
+.btn-primary {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--pringles-red);
+    color: #fff;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: background-color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #c73a2e;
+}
+
+
+/* ------------------------------------- */
+/* 2. Header & Navigation (GNB) */
+/* ------------------------------------- */
+#header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.98);
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+}
+
+.logo a {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #c40909;
+}
+/* .logo a img{
+    padding-top: 90px;
+} */
+/* GNB Main Menu */
+.main-menu {
+    display: flex;
+}
+
+.main-menu > li {
+    padding: 0 25px;
+    position: relative;
+}
+
+.main-menu > li > a {
+    display: block;
+    padding: 5px 0;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.main-menu > li:hover > a {
+    color: var(--pringles-red);
+}
+
+/* GNB Sub Menu - 기본 숨김 */
+
+.sub-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw; /* 전체 너비로 확장 */
+    height: 300px;
+    display: none; 
+    background-color: #fcfcfc;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+    padding: 20px 0;
+    min-width: 180px;
+    text-align: center;
+    z-index: 1;
+}
+
+
+/* GNB 영역 전체 hover 시 서브 메뉴 보이도록 JS에서 제어 */
+.sub-menu li a {
+    display: block;
+    padding: 8px 15px;
+    font-size: 0.95rem;
+    color: var(--sub-text-color);
+    transition: background-color 0.3s, color 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+.sub-menu li a:hover {
+    background-color: #f0f0f0;
+    color: var(--pringles-red);
+}
+
+
+/* Utility Menu */
+.util-menu a {
+    font-size: 1.4rem;
+    margin-left: 20px;
+    color: var(--sub-text-color);
+    transition: color 0.3s;
+}
+
+.util-menu a:hover {
+    color: var(--pringles-red);
+}
+
+/* ------------------------------------- */
+/* 3. Main Visual (Swiper Gallery) */
+/* ------------------------------------- */
+#main-visual {
+    padding-top: 85px; /* 헤더 높이만큼 보정 */
+    position: relative;
+    background-color: var(--pringles-red);
+    overflow: hidden;
+    height: 90vh;
+    min-height: 600px;
+}
+
+.visual-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding-top: 0;
+    padding-bottom: 0;
+    position: relative;
+    z-index: 10;
+}
+
+.text-area {
+    color: #fff;
+    width: 45%;
+    flex-shrink: 0;
+}
+
+.slogan-top {
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.text-area h2 {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: #fff;
+    text-align: left;
+    margin-bottom: 30px;
+    line-height: 1.1;
+}
+
+.text-area h2 span {
+    color: var(--pringles-yellow);
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.btn-video {
+    color: #fff;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s;
+}
+
+.btn-video:hover {
+    color: var(--pringles-yellow);
+}
+
+.btn-video i {
+    font-size: 1.8rem;
+    margin-right: 5px;
+}
+
+/* Swiper Slider Area */
+.product-slider {
+    width: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.mainSwiper {
+    width: 100%;
+    height: 80%; /* 슬라이더 높이 조절 */
+}
+
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.swiper-slide img {
+    max-height: 100%;
+    object-fit: contain;
+    /* Dummy images */
+    content: url('../img/메인이미지.png');
+}
+.swiper-slide.slide2 img {
+    content: url('../img/메인2.png');
+}
+.swiper-slide.slide3 img {
+    content: url('../img/메인3.png');
+}
+
+/* Swiper Pagination Customization */
+.swiper-pagination {
+    bottom: 20px !important;
+}
+
+.swiper-pagination-bullet {
+    background-color: #fff;
+    opacity: 0.7;
+}
+.swiper-pagination-bullet-active {
+    background-color: var(--pringles-yellow);
+    opacity: 1;
+}
+
+
+/* ------------------------------------- */
+/* 4. Best Flavor Section */
+/* ------------------------------------- */
+#best-flavor {
+    background-color: #fcf8e8; /* 연한 노란색 배경 */
+    position: relative;
+    overflow: hidden;
+}
+
+.flavor-list-wrap {
+    padding: 0 50px;
+}
+
+.flavorSwiper {
+    width: 100%;
+    padding-bottom: 40px;
+}
+
+.flavor-item {
+    text-align: center;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    padding: 30px;
+    height: auto;
+}
+
+.flavor-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-img {
+    height: 250px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    margin-bottom: 20px;
+}
+
+.img1 { background-image: url('../img/치킨.png'); }
+.img2 { background-image: url('../img/샤워크림\ 어니언.png'); }
+.img3 { background-image: url('../img/양파어니언.png'); }
+.img4 { background-image: url('../img/핫\ 스파이시.png'); }
+
+
+.flavor-item h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 5px;
+}
+
+.flavor-item p {
+    font-size: 0.95rem;
+    color: var(--sub-text-color);
+    margin-bottom: 20px;
+}
+
+.view-more {
+    font-weight: 600;
+    color: var(--pringles-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.view-more i {
+    margin-left: 5px;
+    transition: transform 0.3s;
+}
+
+.view-more:hover i {
+    transform: translateX(5px);
+}
+
+/* Swiper Navigation Customization */
+.flavorSwiper .swiper-button-prev,
+.flavorSwiper .swiper-button-next {
+    color: var(--pringles-red);
+    top: 50%;
+}
+
+
+/* ------------------------------------- */
+/* 5. Promotion Section */
+/* ------------------------------------- */
+#promotion {
+    background-color: var(--pringles-red);
+}
+
+.promotion-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    padding: 60px 0;
+}
+
+#promotion .text-area {
+    text-align: left;
+    width: 40%;
+}
+
+#promotion h2 {
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.discount {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.percent {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--pringles-yellow);
+}
+
+.desc {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: var(--pringles-yellow);
+    color: var(--text-color);
+    border-radius: 25px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #ffb700;
+}
+
+.image-area {
+    width: 50%;
+    text-align: right;
+}
+
+.image-area img {
+    max-width: 60%;
+    margin-right: 20%;
+    height: auto;
+    /* Dummy image */
+    content: url('../img/박스\ 프링글스.png');
+}
+
+/* ------------------------------------- */
+/* 6. Brand Story Section */
+/* ------------------------------------- */
+#story {
+    padding: 100px 0;
+    background-color: #fff;
+}
+
+.story-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.text-box {
+    width: 50%;
+    padding-right: 20px;
+    line-height: 1.8;
+}
+
+.text-box p {
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    color: var(--sub-text-color);
+}
+
+.story-link {
+    font-weight: 600;
+    color: var(--pringles-red);
+    display: flex;
+    align-items: center;
+    width: fit-content;
+}
+
+.story-link i {
+    margin-left: 5px;
+    transition: transform 0.3s;
+}
+
+.story-link:hover i {
+    transform: translateX(5px);
+}
+
+.image-box {
+    width: 50%;
+    text-align: center;
+}
+
+.image-box img {
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    /* Dummy image */
+    content: url('../img/노란통.png');
+    max-width: 60%;
+    
+}
+
+
+/* ------------------------------------- */
+/* 7. How To Enjoy Section */
+/* ------------------------------------- */
+#how-to-enjoy {
+    background-color: #fcf8e8;
+    padding: 100px 0;
+}
+
+.enjoy-list {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    text-align: center;
+}
+
+.enjoy-item {
+    flex: 1;
+    background-color: #fff;
+    padding: 40px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.enjoy-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.enjoy-item i {
+    font-size: 2.5rem;
+    color: var(--pringles-red);
+    margin-bottom: 15px;
+}
+
+.enjoy-item h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text-color);
+}
+
+.enjoy-item p {
+    font-size: 0.95rem;
+    color: var(--sub-text-color);
+    margin-bottom: 20px;
+}
+
+.enjoy-item a i {
+    font-size: 1.2rem;
+    color: var(--pringles-red);
+    transition: transform 0.3s;
+}
+
+.enjoy-item a:hover i {
+    transform: translateX(5px);
+}
+
+
+/* ------------------------------------- */
+/* 8. Customer Review Section */
+/* ------------------------------------- */
+#review {
+    padding: 80px 0 120px;
+}
+
+.review-list-wrap {
+    padding: 0 50px;
+    margin-bottom: 40px;
+}
+
+.reviewSwiper {
+    width: 100%;
+}
+
+.review-item {
+    background-color: #fff;
+    border: 1px solid #eee;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.review-item i.ph-chat-circle-dots {
+    font-size: 2rem;
+    color: var(--pringles-red);
+    margin-bottom: 15px;
+}
+
+.review-text {
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    min-height: 80px; 
+    /* 텍스트 높이 맞추기 */
+}
+
+.rating i {
+    color: var(--pringles-yellow);
+    font-size: 1.2rem;
+    margin: 0 2px;
+}
+
+.user-info {
+    font-size: 0.85rem;
+    color: var(--sub-text-color);
+    margin-top: 10px;
+}
+
+.review-pagination {
+    bottom: -30px !important;
+}
+
+.social-links {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.social-links a {
+    font-size: 2rem;
+    margin: 0 15px;
+    color: var(--sub-text-color);
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--pringles-red);
+}
+
+
+/* ------------------------------------- */
+/* 9. Footer */
+/* ------------------------------------- */
+#footer {
+    background-color: var(--pringles-red);
+    color: #fff;
+    padding: 40px 0;
+    font-size: 0.9rem;
+}
+
+#footer .container {
+    padding: 0 20px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--pringles-yellow);
+}
+
+.footer-menus {
+    display: flex;
+    gap: 40px;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a:hover {
+    color: var(--pringles-yellow);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.copy {
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    width: 200px;
+}
+
+.newsletter-form button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--pringles-yellow);
+    color: var(--text-color);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.newsletter-form button:hover {
+    background-color: #ffb700;
+}
+
+/* ------------------------------------- */
+/* 10. ScrollReveal Animation (초기 상태 숨김) */
+/* ------------------------------------- */
+/* 스크롤 애니메이션을 위해 초기 상태를 opacity: 0으로 설정 */
+.scroll-section:not(#main-visual) h2,
+.scroll-section p,
+.scroll-section .subtitle,
+.flavor-item,
+#promotion .text-area,
+#promotion .image-area,
+.story-content > *,
+.enjoy-item,
+.review-item {
+    visibility: hidden;
+}
+
+/* Swiper는 ScrollReveal 대상에서 제외 */
+#main-visual {
+    visibility: visible !important;
+}
+
+/* ... (이전 요청에서 작성한 메인 페이지 스타일) ... */
+
+
+/* ================================== */
+/* 📌 4. SUBPAGE STYLES (서브페이지) */
+/* ================================== */
+
+/* 4-1. 서브페이지 Hero */
+#sub-hero {
+    background-color: var(--color-primary);
+    color: #fff;
+    padding-top: 80px; /* 고정 헤더 높이만큼 */
+    padding-bottom: 0;
+    text-align: left;
+    
+}
+#sub-hero .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1000px; /* 메인보다 조금 좁게 */
+}
+#sub-hero .hero-text {
+    flex-basis: 50%;
+}
+#sub-hero .hero-text h2 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    line-height: 1.4;
+}
+#sub-hero .hero-text strong {
+    font-weight: 800;
+}
+#sub-hero .hero-image {
+    flex-basis: 50%;
+}
+#sub-hero .hero-image img {
+    width: 100%;
+    display: block;
+    /* 이미지가 아래로 살짝 내려가도록 */
+    transform: translateY(20px); 
+}
+
+/* 4-2. 제품 특징 */
+#features {
+    background-color: #FFFBEF; /* 연한 노란색 배경 */
+}
+#features h2 {
+    padding-top: 50px;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.5;
+    margin-bottom: 40px;
+}
+#features h2 strong {
+    font-weight: 800;
+}
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.feature-item img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.feature-item p {
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* 4-3. 제품 시리즈 */
+#series {
+    background-color: #fff;
+}
+#series h2 {
+    padding-top: 50px;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+.series-list {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* 아래 정렬 */
+    gap: 30px;
+}
+.series-item {
+    background-color: #f4f4f4;
+    border-radius: 50%;
+    width: 220px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.series-item img {
+    max-height: 150px;
+    margin-bottom: 10px;
+}
+.series-item p {
+    font-weight: 600;
+}
+/* 'VS' 원 */
+.series-item.vs {
+    width: 100px;
+    height: 100px;
+    background-color: #eee;
+    margin-bottom: 60px; /* 수직 중앙 정렬을 위해 임의 조정 */
+}
+.series-item.vs span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #999;
+}
+
+/* 4-4. "레시피?" 섹션 */
+#no-recipe {
+    background-color: #F89E4B; /* 주황색 배경 */
+    color: #fff;
+    padding: 0;
+    overflow: hidden;
+}
+#no-recipe .inner {
+    display: flex;
+    max-width: none; /* 전체 너비 사용 */
+    padding: 0;
+}
+#no-recipe .text-content {
+    flex: 1;
+    padding: 80px 5%;
+    text-align: left;
+}
+#no-recipe .text-content h2 {
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+#no-recipe .text-content h2 strong {
+    font-weight: 800;
+}
+#no-recipe .text-content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-top: 20px;
+}
+#no-recipe .image-content {
+    flex: 1;
+    background-color: var(--color-primary); /* 빨간색 배경 */
+    background-image: url(../img/프링글스\ 내용물.jpg); /* 칩 이미지 */
+    background-size: cover;
+    background-position: center;
+    min-height: 400px;
+}
+
+/* 4-5. 인증 이벤트 */
+#event {
+    background-color: #F7E0B5; /* 연한 베이지색 */
+}
+#event h2 {
+    padding-top: 50px;
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+#event h2 strong {
+    font-weight: 800;
+}
+.insta-card {
+    width: 100%;
+    max-width: 350px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 0 auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+.insta-header {
+    padding: 10px 15px;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+}
+.insta-body {
+    width: 100%;
+    padding-top: 100%; /* 1:1 비율 */
+    position: relative;
+    background-color: #f9f9f9;
+}
+.insta-body .ph-heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    color: #ccc;
+}
+.insta-footer {
+    padding: 15px;
+    /* ... (인스타그램 아이콘 등) ... */
+}
+#event p {
+    padding-top: 30px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #555;
+}
